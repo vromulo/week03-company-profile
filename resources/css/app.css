@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --color-solara-cream: #F7F2E8;
+    --color-solara-sand: #E5D5BD;
+    --color-solara-brown: #5C4033;
+    --color-solara-espresso: #2C211D;
+    --color-solara-green: #6F8064;
+    --color-solara-green-dark: #55644C;
+
+    --font-serif: "Cormorant Garamond", serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+[x-cloak] {
+    display: none !important;
+}
