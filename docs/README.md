@@ -2,13 +2,13 @@
 
 ## Introduction 
 
-**What is a Company Profile Website?**
+### What is a Company Profile Website?
 A company profile website is a digital storefront designed to introduce a brand to the public. It serves as a centralized hub where visitors can learn about the company's identity, history, team, products or services, and core values. 
 
-**Why businesses need one:**
+### Why businesses need one?
 Businesses need a company profile website to establish credibility and professionalism in the digital space. It acts as an always-accessible portfolio that builds trust with potential customers, showcases offerings, expands market reach beyond physical locations, and provides a direct channel for customer inquiries and bookings.
 
-**Purpose of the project:**
+### Purpose of the project:
 The purpose of this project is to build a modern, responsive, and approachable online presence for Solara Coffee & Roastery, a fictional local Philippine specialty coffee shop. The website is designed to reflect the brand's warm and welcoming personality, allowing customers to easily explore the café's menu, learn about their locally sourced beans, book private events, and connect with the community.
 
 > **Disclaimer:** Solara Coffee & Roastery is a fictional brand created for educational and portfolio purposes. This project is not affiliated with a real business.
@@ -51,7 +51,20 @@ This folder contains the files responsible for bootstrapping the Laravel framewo
 This directory holds all of the application's configuration files, allowing developers to configure various aspects of the application such as database connections, mail servers, and third-party services.
 
 ## Screenshots
-*(To be provided)*
+- ### Home Page
+<img src="./screenshots/home-page.jpg" width="900" alt="Home Page">
+
+- ### Menu Page
+<img src="./screenshots/menu-page.jpg" width="900" alt="Menu Page">
+
+- ### Services Page
+<img src="./screenshots/services-page.jpg" width="900" alt="Services Page">
+
+- ### About Page
+<img src="./screenshots/about-page.jpg" width="900" alt="About Page">
+
+- ### Contact Page
+<img src="./screenshots/contact-page.jpg" width="900" alt="Contact Page">
 
 ## Problems Encountered
 
