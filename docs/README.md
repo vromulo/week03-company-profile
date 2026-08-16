@@ -19,16 +19,38 @@ The purpose of this project is to build a modern, responsive, and approachable o
 * Structure a clean and reusable frontend architecture using Laravel Blade components.
 
 ## MVC Architecture
-*(To be provided)*
+**MVC** (Model-View-Controller) is a way of organizing a software application into three parts: **Model** handles the data and logic, **View** is what the user sees and interacts with, and **Controller** connects the two by handling the user's requests. **Laravel** uses MVC because it makes the application more organized and easier to manage, especially when the project becomes bigger. The main advantages of MVC are that it keeps the code separated and organized, makes it easier to find and fix problems, allows parts of the application to be reused, and makes it easier for developers to work on different parts of the system without affecting everything else.
+
+<img src="./images/mvc-architecture-diagram.png" width="500" style="display: block; margin-left: auto; margin-right: auto; width: 50%" alt="MVC Architecture Diagram">
 
 ## Laravel Routing
-*(To be provided)*
+**Routing** is the process of telling Laravel what to do when a user visits a specific URL. In my project, for example, when the user visits `/about`, Laravel knows that it shold use the `about`  method from the `Company Controller`.
+
+**Named Routes** are routes that are given a name so they can be easily referred to in other parts of the application instead of repeatedly using the URL. For example, I used `->name('about')` for my About page, hence I can refer to that route using its name.
+
+**GET Requests** are used when the user wants to access or view a page. In my project, I used `Route::get()` for pages such as Home, About, Services, Menu, and Contact because these routes are mainly used to display those pages.
+
+**Route Definitions** are the actual instructions that define how Laravel should handle a request. For example, `Route::get('/about', [CompanyController::class, 'about'])->name('about');` means that when someone sends a GET request to `/about`, Laravel will call the `about` method in `CompanyController` and give the route the name `about`.
+
+<img src="./images/screenshots/routes-definition.jpg" width="500" style="display: block; margin-left: auto; margin-right: auto; width: 50%" alt="Routes Definition">
 
 ## Controllers
-*(To be provided)*
+- **Purpose of Contollers** - Controllers are used to handle the requests from the user and decide what should happen next. In my Laravel project, the routes connect to specific controller methods, such as the `home` method in `CompanyController`, which then handles what should be displayed on the Home page.
+
+- **Benefits of Controllers** - Controllers help keep the application organized by separating the logic from the routes and views. Instead of putting everything inside the route, I can place the logic in a controller, making the code easier to read, manage, and update, especially when the project becomes bigger.
+
+- **Controller Methods** - Controller methods are the functions inside a controller that handle specific actions or requests. For example, my `CompanyController` has methods such as `home()`, `about()`, `services()`, `menu()`, and `contact()`, which are connected to their corresponding routes and are responsible for handling those pages.
+
+<img src="./images/screenshots/controller.jpg" width="500" style="display: block; margin-left: auto; margin-right: auto; width: 50%" alt="Routes Definition">
 
 ## Blade Templating Engine
-*(To be provided)*
+**Blade Layouts** are used to create a common structure for multiple pages, such as having the same navigation bar, footer, or overall design without having to write the same code repeatedly. **Blade Components** are reusable parts of a page that can be used whenever needed, such as buttons, navigation bars, or cards. `@extends` is used when a Blade file wants to use the structure of another Blade layout. `@section` is used to provide the specific content that will be placed inside a section of the layout. `@yield` works as a placeholder in the main layout where the content from @section will be displayed. `@include` is used to insert another Blade file into the current page, which is useful for smaller reusable parts such as a navbar or footer.
+
+### Blade Layout
+<img src="./images/screenshots/blade-layout.jpg" width="500" style="display: block; margin-left: auto; margin-right: auto; width: 50%" alt="Blade Layout">
+
+### Blade Templates
+<img src="./images/screenshots/blade-templates.jpg" width="500" style="display: block; margin-left: auto; margin-right: auto; width: 50%" alt="Blade Layout">
 
 ## Laravel Folder Structure
 
@@ -52,19 +74,19 @@ This directory holds all of the application's configuration files, allowing deve
 
 ## Screenshots
 - ### Home Page
-<img src="./screenshots/home-page.jpg" width="900" alt="Home Page">
+<img src="./images/screenshots/home-page.jpg" width="900" alt="Home Page">
 
 - ### Menu Page
-<img src="./screenshots/menu-page.jpg" width="900" alt="Menu Page">
+<img src="./images/screenshots/menu-page.jpg" width="900" alt="Menu Page">
 
 - ### Services Page
-<img src="./screenshots/services-page.jpg" width="900" alt="Services Page">
+<img src="./images/screenshots/services-page.jpg" width="900" alt="Services Page">
 
 - ### About Page
-<img src="./screenshots/about-page.jpg" width="900" alt="About Page">
+<img src="./images/screenshots/about-page.jpg" width="900" alt="About Page">
 
 - ### Contact Page
-<img src="./screenshots/contact-page.jpg" width="900" alt="Contact Page">
+<img src="./images/screenshots/contact-page.jpg" width="900" alt="Contact Page">
 
 ## Problems Encountered
 
@@ -89,7 +111,13 @@ The layout conflict was solved using modern CSS rather than JavaScript. The `scr
 Instead of a separate configuration file, the custom brand colors and font families were mapped directly inside the `resources/css/app.css` file using Tailwind v4's new `@theme` directive. The Laravel Vite plugin was then configured to compile these assets efficiently, ensuring hot-module replacement worked smoothly during local development.
 
 ## Reflection
-*(To be provided)*
+Through this project, I learned that **MVC (Model-View-Controller)** is a way of organizing an application by separating its different responsibilities. The Model handles the data and logic, the View handles what the user sees, and the Controller handles the requests and connects the different parts together. In my Laravel project, I was able to see how these parts work together through my `CompanyController`, Blade templates, and routes. I also learned that MVC is not only about organizing folders, but also about making the application easier to understand, maintain, and expand.
+
+Separation of concerns is important because it prevents different parts of the application from becoming mixed together. For example, I placed my route definitions inside `web.php`, while the actions for my pages are handled by `CompanyController`, and the actual page designs are handled by Blade templates. This makes the code easier to read and manage because I know where I should look when I need to make a change. It also makes it easier to find and fix problems without affecting unrelated parts of the application.
+
+I also learned how routes, controllers, and views work together to display a page. The route first receives the user's request and determines what should happen. It then connects the request to a specific method in the controller. For example, when a user visits `/about`, the route calls the `about` method in my `CompanyController`. The controller then handles the request and determines what should be displayed, while the Blade view provides the actual page that the user sees. This creates a clear flow from the user's request to the final webpage.
+
+Finally, I think this architecture can be useful for larger enterprise applications because bigger systems usually have much more code, features, and developers working on them. Having separate responsibilities makes it easier for different developers to work on specific parts of the system without affecting everything else. Reusable Blade layouts and components can also reduce repeated code, while controllers and routes keep the application's structure organized. Overall, this project helped me understand why Laravel uses MVC and how this structure can make a simple website like Solara Coffee & Roastery easier to maintain and potentially scale into a much larger application.
 
 ## References
 * Laravel Framework Documentation: https://laravel.com/docs
